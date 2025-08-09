@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planificador de Dieta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Planificador de Dieta</a>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <!-- Config Día -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-md-4 d-flex gap-2 align-items-end">
+            <div class="flex-grow-1">
+              <label class="form-label">Tipo de día</label>
+              <select id="dayType" class="form-select">
+                <option value="entreno" selected>Entreno</option>
+                <option value="descanso">Descanso</option>
+              </select>
+            </div>
+            <button id="btnReset" class="btn btn-outline-secondary btn-sm">Reiniciar</button>
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label">Meta kcal</label>
+            <input id="goalKcal" type="number" class="form-control" placeholder="ej: 1600" />
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-label">Meta proteína (g)</label>
+            <input id="goalProt" type="number" class="form-control" placeholder="ej: 110" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Alta Item -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <form id="itemForm" class="row g-3 align-items-end">
+          <div class="col-12 col-md-4">
+            <label class="form-label">Alimento</label>
+            <select id="foodSelect" class="form-select">
+              <option disabled selected>Elegí un alimento…</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">Gramos</label>
+            <input id="gramsInput" type="number" min="1" step="1" class="form-control" placeholder="ej: 100" required />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">Comida</label>
+            <select id="mealType" class="form-select">
+              <option>Desayuno</option>
+              <option>Almuerzo</option>
+              <option>Merienda</option>
+              <option>Cena</option>
+              <option>Snack</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2 d-grid">
+            <button class="btn btn-primary" type="submit">Agregar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Totales -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="row text-center">
+          <div class="col-6 col-md-3">
+            <p class="text-muted mb-1">Kcal</p>
+            <h4 id="totalKcal" class="mb-0">0</h4>
+          </div>
+          <div class="col-6 col-md-3">
+            <p class="text-muted mb-1">Proteína (g)</p>
+            <h4 id="totalProt" class="mb-0">0.0</h4>
+          </div>
+          <div class="col-6 col-md-3">
+            <p class="text-muted mb-1">Kcal restantes</p>
+            <h4 id="leftKcal" class="mb-0">0</h4>
+          </div>
+          <div class="col-6 col-md-3">
+            <p class="text-muted mb-1">Prot. restante</p>
+            <h4 id="leftProt" class="mb-0">0.0</h4>
+          </div>
+        </div>
+        <div class="mt-3">
+          <label class="form-label small">Progreso calórico</label>
+          <div class="progress"><div id="kcalBar" class="progress-bar" role="progressbar" style="width:0%"></div></div>
+        </div>
+        <div class="mt-2">
+          <label class="form-label small">Progreso proteína</label>
+          <div class="progress"><div id="protBar" class="progress-bar bg-success" role="progressbar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla Items -->
+    <section class="card shadow-sm mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Comidas del día</h5>
+        <button id="btnCloseDay" class="btn btn-success btn-sm">Cerrar día</button>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0" id="itemsTable">
+            <thead class="table-light">
+              <tr>
+                <th>Comida</th>
+                <th>Alimento</th>
+                <th class="text-end">Gramos</th>
+                <th class="text-end">Kcal</th>
+                <th class="text-end">Prot (g)</th>
+                <th class="text-end">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historial -->
+    <section class="card shadow-sm">
+      <div class="card-header"><h5 class="mb-0">Historial</h5></div>
+      <div class="card-body">
+        <div id="historyList" class="row g-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

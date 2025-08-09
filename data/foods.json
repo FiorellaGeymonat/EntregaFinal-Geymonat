@@ -1,0 +1,18 @@
+[
+  { "id": "pollo_cocido", "name": "Pollo cocido (pechuga)", "kcal": 165, "protein": 31 },
+  { "id": "huevo", "name": "Huevo entero", "kcal": 143, "protein": 13 },
+  { "id": "galleta_arroz", "name": "Galleta de arroz", "kcal": 387, "protein": 7 },
+  { "id": "medialuna_jyq", "name": "Medialuna jamón y queso", "kcal": 320, "protein": 11 },
+  { "id": "capuchino_leche", "name": "Capuchino con leche (200 ml)", "kcal": 90, "protein": 5 },
+  { "id": "brocoli", "name": "Brócoli", "kcal": 34, "protein": 2.8 },
+  { "id": "zapallito", "name": "Zapallito", "kcal": 17, "protein": 1.2 },
+  { "id": "papa_hervida", "name": "Papa hervida", "kcal": 86, "protein": 1.7 },
+  { "id": "arroz_integral", "name": "Arroz integral (cocido)", "kcal": 123, "protein": 2.7 },
+  { "id": "fideos_espinaca", "name": "Fideos de espinaca (secos)", "kcal": 360, "protein": 12 },
+  { "id": "lentejas_cocidas", "name": "Lentejas (cocidas)", "kcal": 116, "protein": 9 },
+  { "id": "queso_crema_light", "name": "Queso crema light", "kcal": 210, "protein": 7 },
+  { "id": "atun_natural", "name": "Atún al natural", "kcal": 132, "protein": 29 },
+  { "id": "proteina_soja_aislada", "name": "Proteína de soja aislada", "kcal": 360, "protein": 90 },
+  { "id": "yogurt_light", "name": "Yogurt deslactosado sabor", "kcal": 60, "protein": 4 },
+  { "id": "quinoa_cocida", "name": "Quinoa (cocida)", "kcal": 120, "protein": 4.4 }
+]
