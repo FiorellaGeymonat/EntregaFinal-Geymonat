@@ -1,10 +1,10 @@
 //Planificador de Dieta//
 
-// --- CONFIG ---
+//Reset
 const HARD_RESET_ON_LOAD = true;
 const LS_KEYS = { CURRENT: "pfd_current_day", HISTORY: "pfd_history" };
 
-// --- ESTADO ---
+
 const state = {
   dayType: "entreno",
   goals: { kcal: "", prot: "" },
@@ -13,12 +13,12 @@ const state = {
   history: []
 };
 
-// --- UTILS ---
+//UTILS
 const calcFrom100g = (macroPer100, grams) => (macroPer100 * grams) / 100;
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const getFood = id => state.foods.find(f => f.id === id);
 
-// --- RESET DURO ---
+//RESET DURO
 function hardReset() {
   localStorage.removeItem(LS_KEYS.CURRENT);
   localStorage.removeItem(LS_KEYS.HISTORY);
@@ -27,7 +27,7 @@ function hardReset() {
   state.goals = { kcal: "", prot: "" };
 }
 
-// --- PERSISTENCIA ---
+//PERSISTENCIA
 function saveCurrent(){
   localStorage.setItem(LS_KEYS.CURRENT, JSON.stringify({
     dayType: state.dayType,
@@ -43,7 +43,7 @@ function saveHistory(){
   localStorage.setItem(LS_KEYS.HISTORY, JSON.stringify(state.history));
 }
 
-// --- CARGA DE ALIMENTOS ---
+//CARGA DE ALIMENTOS
 async function loadFoods(){
   try {
     const res = await fetch("data/foods.json");
@@ -59,14 +59,14 @@ function renderFoodOptions(){
     state.foods.map(f => `<option value="${f.id}">${f.name}</option>`).join("");
 }
 
-// --- METAS / UI ---
+//METAS 
 function paintGoals(){
   document.getElementById("dayType").value = state.dayType || "entreno";
   document.getElementById("goalKcal").value = state.goals.kcal || "";
   document.getElementById("goalProt").value = state.goals.prot || "";
 }
 
-// --- TOTALES ---
+//TOTALES 
 function updateTotals(){
   const totals = state.items.reduce((a, it)=>{ a.kcal+=it.kcal; a.prot+=it.prot; return a; }, {kcal:0, prot:0});
   const goalK = Number(document.getElementById("goalKcal").value) || 0;
@@ -83,7 +83,7 @@ function updateTotals(){
   saveCurrent();
 }
 
-// --- RENDER TABLA ---
+//RENDER TABLA
 function renderItems(){
   const tbody = document.getElementById("itemsBody");
   if(state.items.length===0){
@@ -107,7 +107,7 @@ function renderItems(){
   updateTotals();
 }
 
-// --- CRUD ITEMS ---
+//ITEMS
 function onAddItem(e){
   e.preventDefault();
   const foodId = document.getElementById("foodSelect").value;
@@ -156,7 +156,7 @@ async function onTableClick(e){
   }
 }
 
-// --- CERRAR DÍA / HISTORIAL ---
+//CERRAR DÍA / HISTORIAL
 async function closeDay(){
   const totals = state.items.reduce((a,it)=>{a.kcal+=it.kcal; a.prot+=it.prot; return a;},{kcal:0,prot:0});
   const res = await Swal.fire({title:"¿Cerrar día?", text:`${totals.kcal.toFixed(0)} kcal / ${totals.prot.toFixed(1)} g`, icon:"question", showCancelButton:true});
@@ -198,14 +198,14 @@ function renderHistory(){
   }).join("");
 }
 
-// --- BOTÓN REINICIAR ---
+//BOTÓN REINICIAR
 function resetAll(){
   hardReset();
   renderItems(); paintGoals(); renderHistory();
   Swal.fire({toast:true,position:"top-end",timer:1200,showConfirmButton:false,icon:"success",title:"Reiniciado"});
 }
 
-// --- EVENTOS ---
+//EVENTOS
 function wireEvents(){
   document.getElementById("itemForm").addEventListener("submit", onAddItem);
   document.getElementById("itemsTable").addEventListener("click", onTableClick);
@@ -216,7 +216,7 @@ function wireEvents(){
   document.getElementById("btnReset")?.addEventListener("click", resetAll);
 }
 
-// --- INIT ---
+//INIT
 window.addEventListener("DOMContentLoaded", async ()=>{
   if (HARD_RESET_ON_LOAD) hardReset();
   await loadFoods();

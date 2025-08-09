@@ -12,7 +12,6 @@
   --shadow: 0 10px 25px rgba(179,136,255,.15);
 }
 
-/* Base */
 html, body{
   background: radial-gradient(1200px 800px at 20% -10%, #ffe9f4 0%, transparent 40%),
               radial-gradient(900px 700px at 120% 10%, #eee3ff 0%, transparent 40%),
@@ -21,7 +20,7 @@ html, body{
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
 }
 
-/* Navbar (override Bootstrap) */
+/* Navbar */
 .navbar{ border-bottom: 1px solid #f3e6ff; }
 .navbar.bg-primary{
   background: linear-gradient(90deg, var(--brand), var(--brand-2)) !important;
@@ -48,7 +47,7 @@ html, body{
 }
 .history-card{ border-left: 6px solid var(--brand-2); }
 
-/* Text tweaks */
+/* Text */
 h5, h6{ color: var(--text); }
 .text-muted{ color: var(--muted) !important; }
 
@@ -65,7 +64,7 @@ h5, h6{ color: var(--text); }
 }
 .form-label{ color: var(--muted); font-weight: 600; }
 
-/* Buttons (override Bootstrap) */
+/* Buttons (override) */
 .btn{
   border-radius: 12px;
   box-shadow: 0 6px 16px rgba(255,121,198,.18);
@@ -156,19 +155,16 @@ h5, h6{ color: var(--text); }
 .bg-success{ background-color: var(--success) !important; color:#125c43; }
 .bg-secondary{ background-color: #e6d7ff !important; color:#4a3d63; }
 
-/* Utility: subtle separators */
 hr{ border-color:#f0e8ff; opacity:.8; }
 
 /* Links */
 a{ color: var(--brand-2); }
 a:hover{ color:#6d35ff; }
 
-/* Tiny tweaks for spacing */
 .table-responsive{ border-radius: 0 0 18px 18px; overflow: hidden; }
 .container{ max-width: 1100px; }
 label.form-label.small{ font-weight:600; }
 
-/* Mobile love */
 @media (max-width: 768px){
   .card{ border-radius: 16px; }
   .navbar .navbar-brand{ font-size: 1.05rem; }
